@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+
+snapctl set addr=127.0.0.1 port=4599 storage-mode=persistent region=us-ashburn-1 \
+  tls=false allow-unsafe-network-exposure=false

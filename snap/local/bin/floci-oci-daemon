@@ -1,0 +1,23 @@
+#!/bin/sh
+set -eu
+umask 077
+
+export HOME="$SNAP_COMMON/home"
+export TMPDIR="$SNAP_COMMON/tmp"
+export FLOCI_OCI_STORAGE_PERSISTENT_PATH="$SNAP_COMMON/data"
+QUARKUS_HTTP_HOST="$(snapctl get addr)"
+FLOCI_OCI_PORT="$(snapctl get port)"
+FLOCI_OCI_STORAGE_MODE="$(snapctl get storage-mode)"
+FLOCI_OCI_DEFAULT_REGION="$(snapctl get region)"
+FLOCI_OCI_BASE_URL="$(snapctl get base-url)"
+FLOCI_OCI_TLS_ENABLED="$(snapctl get tls)"
+export QUARKUS_HTTP_HOST FLOCI_OCI_PORT FLOCI_OCI_STORAGE_MODE FLOCI_OCI_DEFAULT_REGION
+export FLOCI_OCI_BASE_URL FLOCI_OCI_TLS_ENABLED
+[ -n "$FLOCI_OCI_BASE_URL" ] || export FLOCI_OCI_BASE_URL="http://localhost:$FLOCI_OCI_PORT"
+# The TLS proxy listens on all interfaces and reaches Quarkus on loopback.
+[ "$FLOCI_OCI_TLS_ENABLED" != true ] || QUARKUS_HTTP_HOST=127.0.0.1
+
+mkdir -p "$HOME" "$SNAP_COMMON/config"
+touch "$SNAP_COMMON/config/application.properties"
+cd "$SNAP_COMMON"
+exec "$SNAP/bin/floci-oci-launch" "$@"
