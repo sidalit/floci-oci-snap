@@ -13,8 +13,11 @@ description: |
   The service starts on localhost and persists its state across restarts.
   Docker-backed features, including function invocation, Kubernetes
   clusters and PostgreSQL databases, require a separately installed Docker
-  Engine and a manual interface connection. This is a development emulator;
-  its APIs are not an authenticated service.
+  Engine. For these features, connect:
+
+     sudo snap connect floci-oci:docker
+
+  This is a development emulator; its APIs are not an authenticated service.
 license: MIT
 grade: stable
 confinement: strict
