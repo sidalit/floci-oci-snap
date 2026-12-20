@@ -1,6 +1,6 @@
 name: floci-oci
 base: core26
-version: '0.6.0'
+version: '0.9.1'
 title: Floci OCI
 icon: snap/gui/floci-oci.png
 summary: A local Oracle Cloud Infrastructure emulator for development and testing
