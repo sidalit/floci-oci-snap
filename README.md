@@ -55,6 +55,12 @@ sudo snap set floci-oci port=4600
 
 State lives in `/var/snap/floci-oci/common/data`. Other [upstream settings](https://floci.io/floci-oci/configuration/environment-variables/) go in `/var/snap/floci-oci/common/config/application.properties`; restart the daemon after editing.
 
+To let the foreground `floci-oci` command use files on external drives:
+
+```bash
+sudo snap connect floci-oci:removable-media    # optional: /media, /mnt
+```
+
 ## Limitations
 
 - The emulator has no authentication: keep it on loopback or a trusted network.
