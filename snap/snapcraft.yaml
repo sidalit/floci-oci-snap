@@ -5,19 +5,33 @@ title: Floci OCI
 icon: snap/gui/floci-oci.png
 summary: A local Oracle Cloud Infrastructure emulator for development and testing
 description: |
-  Floci OCI provides Oracle Cloud Infrastructure compatible APIs for local
-  development, testing and CI, including Identity, Object Storage, Queue,
-  Streaming, Vault, KMS and Secrets. Point your OCI SDK, CLI or
-  infrastructure tools at http://127.0.0.1:4599.
+  Floci OCI emulates Oracle Cloud Infrastructure on your computer for
+  development, testing and CI. It covers Identity, Object Storage, Queue,
+  Streaming, Vault, KMS, Secrets and more.
 
-  The service starts on localhost and persists its state across restarts.
-  Docker-backed features, including function invocation, Kubernetes
-  clusters and PostgreSQL databases, require a separately installed Docker
-  Engine. For these features, connect:
+  **Requirements**
+
+  Functions, Kubernetes clusters and PostgreSQL databases need Docker Engine,
+  installed separately.
+
+  **Getting started**
+
+  The service starts after installation on `http://127.0.0.1:4599`. Point your
+  OCI CLI, SDK or infrastructure tools at it.
+
+  **Settings**
+
+     sudo snap set floci-oci port=4600
+
+  Data is kept in /var/snap/floci-oci/common/data.
+
+  **Access**
+
+  The APIs have no login and are reachable from this machine only. To use the
+  services that need Docker, run:
 
      sudo snap connect floci-oci:docker
-
-  This is a development emulator; its APIs are not an authenticated service.
+     sudo snap restart floci-oci.daemon
 license: MIT
 grade: stable
 confinement: strict
